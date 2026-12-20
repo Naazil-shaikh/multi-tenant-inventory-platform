@@ -36,4 +36,6 @@ inventorySchema.index(
   { unique: true }
 );
 
+inventorySchema.index({ tenantId: 1, quantity: 1 });
+
 export const Inventory = mongoose.model("Inventory", inventorySchema);

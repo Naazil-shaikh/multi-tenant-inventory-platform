@@ -1,47 +1,32 @@
 import { useDispatch, useSelector } from "react-redux";
 import { useNavigate } from "react-router-dom";
 import { useEffect, useState } from "react";
-import { Bell, ChevronDown, User, LogOut } from "lucide-react";
-import { logoutUser } from "../../api/user.api";
-import { logout } from "../../store/slices/authSlice";
+import { Bell, ChevronDown, User, LogOut, Menu, Building2 } from "lucide-react";
+import { logoutUser, getCurrentUser } from "../../api/user.api";
+import { logout, setUser } from "../../store/slices/authSlice";
 
-export default function Header() {
+export default function Header({ onMenuClick }) {
   const navigate = useNavigate();
   const dispatch = useDispatch();
 
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState(null);
   const [openUser, setOpenUser] = useState(false);
-
   const user = useSelector((state) => state.auth.user);
+  const accessToken = useSelector((state) => state.auth.accessToken);
   const activeTenant = useSelector((state) => state.tenant.activeTenant);
 
-  const [form, setForm] = useState({
-    fullName: "",
-    email: "",
-    avatar: "",
-  });
-
   useEffect(() => {
+    if (!accessToken) return;
     const load = async () => {
       try {
-        setLoading(true);
         const res = await getCurrentUser();
         const u = res.data.data;
         dispatch(setUser(u));
-        setForm({
-          fullName: u.fullName || "",
-          email: u.email || "",
-          avatar: u.avatar || "",
-        });
       } catch {
-        setError("Failed to load profile");
-      } finally {
-        setLoading(false);
+        /* profile fetch is best-effort for the topbar */
       }
     };
     load();
-  }, [dispatch]);
+  }, [dispatch, accessToken]);
 
   const initials = (user?.fullName || "U")
     .split(" ")
@@ -54,107 +39,102 @@ export default function Header() {
     try {
       await logoutUser();
       dispatch(logout());
-      console.log("Logged out successfully");
     } catch (err) {
       console.error("Logout failed:", err);
     }
   };
 
   return (
-    <header className="sticky top-0 z-40 w-full backdrop-blur-md bg-white/90 border-b border-slate-200 shadow-sm">
-      <div className="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between">
-        {/* Left */}
-        <div className="flex items-center gap-6">
-          {/* Brand */}
-          <div
-            onClick={() => navigate("/")}
-            className="flex items-center gap-2.5 cursor-pointer group"
+    <header className="sticky top-0 z-30 h-16 bg-white border-b border-[#E8E4D8]">
+      <div className="h-full px-4 sm:px-6 flex items-center justify-between gap-3">
+        <div className="flex items-center gap-3 min-w-0">
+          <button
+            type="button"
+            onClick={onMenuClick}
+            className="lg:hidden w-9 h-9 rounded-lg flex items-center justify-center text-[#244B3C] hover:bg-[#F7F5EF]"
+            aria-label="Open navigation"
           >
-            <div className="w-8 h-8 rounded-xl bg-indigo-600 text-white flex items-center justify-center text-sm font-bold shadow-md shadow-indigo-500/25 group-hover:bg-indigo-700 transition-colors">
-              S
-            </div>
-            <span className="text-base font-semibold tracking-tight text-slate-900">
-              StockPilot
-            </span>
-          </div>
+            <Menu className="w-5 h-5" />
+          </button>
 
-          {/* Active tenant badge */}
           {activeTenant && (
-            <div className="hidden md:flex items-center gap-2.5 px-3 py-1.5 rounded-xl bg-slate-50 border border-slate-200 text-sm">
-              <div>
-                <p className="font-medium text-slate-800 leading-tight">
+            <button
+              type="button"
+              onClick={() => navigate("/tenants/select")}
+              className="flex items-center gap-2.5 min-w-0 px-2.5 py-1.5 rounded-xl border border-[#E8E4D8] bg-[#F7F5EF] hover:border-[#244B3C]/30 transition-colors"
+              title="Switch tenant"
+            >
+              <Building2 className="w-4 h-4 text-[#244B3C] shrink-0" />
+              <div className="hidden sm:block text-left min-w-0">
+                <p className="text-sm font-semibold text-[#244B3C] leading-tight truncate max-w-[180px]">
                   {activeTenant.tenantName}
                 </p>
                 {activeTenant?.role && (
-                  <p className="text-[11px] text-slate-400 capitalize leading-tight">
+                  <p className="text-[11px] text-[#244B3C]/50 capitalize leading-tight">
                     {activeTenant.role}
                   </p>
                 )}
               </div>
-              <span className="px-2 py-0.5 text-[11px] font-semibold rounded-full bg-indigo-600 text-white capitalize">
-                {activeTenant.plan}
-              </span>
-            </div>
+              {activeTenant.plan && (
+                <span className="hidden md:inline px-2 py-0.5 text-[11px] font-semibold rounded-full bg-[#244B3C] text-white capitalize">
+                  {activeTenant.plan}
+                </span>
+              )}
+              <ChevronDown className="w-3.5 h-3.5 text-[#244B3C]/40 shrink-0" />
+            </button>
           )}
         </div>
 
-        {/* Right */}
-        <div className="flex items-center gap-2">
-          {/* Notifications */}
+        <div className="flex items-center gap-1.5">
           <button
+            type="button"
             onClick={() => navigate("/invitations")}
-            className="w-9 h-9 rounded-lg hover:bg-slate-100 transition-colors flex items-center justify-center"
+            className="w-9 h-9 rounded-lg hover:bg-[#F7F5EF] transition-colors flex items-center justify-center"
             title="Invitations"
           >
-            <Bell className="w-4.5 h-4.5 w-[18px] h-[18px] text-slate-500" />
+            <Bell className="w-[18px] h-[18px] text-[#244B3C]/70" />
           </button>
 
-          {/* User dropdown */}
           <div className="relative">
             <button
+              type="button"
               onClick={() => setOpenUser((p) => !p)}
-              className="flex items-center gap-2.5 pl-2 pr-3 py-1.5 rounded-xl hover:bg-slate-100 transition-colors"
+              className="flex items-center gap-2.5 pl-1.5 pr-2.5 py-1 rounded-xl hover:bg-[#F7F5EF] transition-colors"
             >
-              {/* Avatar */}
               {user?.avatar ? (
                 <img
                   src={user.avatar}
                   alt="avatar"
-                  className="w-8 h-8 rounded-full object-cover ring-2 ring-slate-200"
+                  className="w-8 h-8 rounded-full object-cover ring-1 ring-[#E8E4D8]"
                 />
               ) : (
-                <div className="w-8 h-8 rounded-full bg-indigo-100 text-indigo-700 flex items-center justify-center text-xs font-semibold">
+                <div className="w-8 h-8 rounded-full bg-[#244B3C] text-white flex items-center justify-center text-xs font-semibold">
                   {initials}
                 </div>
               )}
-
-              {/* Name + email */}
               <div className="hidden sm:block text-left">
-                <p className="text-sm font-semibold text-slate-900 leading-tight">
+                <p className="text-sm font-semibold text-[#244B3C] leading-tight">
                   {user?.fullName || "User"}
                 </p>
-                <p className="text-[11px] text-slate-400 leading-tight truncate max-w-[140px]">
+                <p className="text-[11px] text-[#244B3C]/45 leading-tight truncate max-w-[140px]">
                   {user?.email}
                 </p>
               </div>
-
               <ChevronDown
-                className={`w-3.5 h-3.5 text-slate-400 transition-transform duration-200 ${
+                className={`w-3.5 h-3.5 text-[#244B3C]/40 transition-transform ${
                   openUser ? "rotate-180" : ""
                 }`}
               />
             </button>
 
-            {/* Dropdown */}
             {openUser && (
               <>
                 <div
                   className="fixed inset-0 z-10"
                   onClick={() => setOpenUser(false)}
                 />
-                <div className="absolute right-0 top-full mt-2 w-52 bg-white border border-slate-200 rounded-2xl shadow-lg shadow-slate-200/60 overflow-hidden z-20">
-                  {/* User info */}
-                  <div className="px-4 py-3 border-b border-slate-100 flex items-center gap-3">
+                <div className="absolute right-0 top-full mt-2 w-52 bg-white border border-[#E8E4D8] rounded-2xl shadow-lg overflow-hidden z-20">
+                  <div className="px-4 py-3 border-b border-[#E8E4D8] flex items-center gap-3">
                     {user?.avatar ? (
                       <img
                         src={user.avatar}
@@ -162,40 +142,39 @@ export default function Header() {
                         className="w-8 h-8 rounded-full object-cover shrink-0"
                       />
                     ) : (
-                      <div className="w-8 h-8 rounded-full bg-indigo-100 text-indigo-700 flex items-center justify-center text-xs font-semibold shrink-0">
+                      <div className="w-8 h-8 rounded-full bg-[#244B3C]/10 text-[#244B3C] flex items-center justify-center text-xs font-semibold shrink-0">
                         {initials}
                       </div>
                     )}
                     <div className="min-w-0">
-                      <p className="text-sm font-semibold text-slate-900 truncate">
+                      <p className="text-sm font-semibold text-[#244B3C] truncate">
                         {user?.fullName}
                       </p>
-                      <p className="text-[11px] text-slate-400 truncate">
+                      <p className="text-[11px] text-[#244B3C]/45 truncate">
                         {user?.email}
                       </p>
                     </div>
                   </div>
-
-                  {/* Menu items */}
                   <div className="p-1">
                     <button
+                      type="button"
                       onClick={() => {
                         setOpenUser(false);
                         navigate("/profile");
                       }}
-                      className="w-full flex items-center gap-2.5 px-3 py-2 rounded-lg text-sm text-slate-700 hover:bg-slate-50 transition-colors"
+                      className="w-full flex items-center gap-2.5 px-3 py-2 rounded-lg text-sm text-[#244B3C] hover:bg-[#F7F5EF]"
                     >
-                      <User className="w-3.5 h-3.5 text-slate-400" />
+                      <User className="w-3.5 h-3.5 text-[#244B3C]/50" />
                       Profile
                     </button>
-
                     <button
+                      type="button"
                       onClick={() => {
                         loggingOutUser();
                         setOpenUser(false);
                         navigate("/login");
                       }}
-                      className="w-full flex items-center gap-2.5 px-3 py-2 rounded-lg text-sm text-red-600 hover:bg-red-50 transition-colors"
+                      className="w-full flex items-center gap-2.5 px-3 py-2 rounded-lg text-sm text-red-600 hover:bg-red-50"
                     >
                       <LogOut className="w-3.5 h-3.5" />
                       Logout

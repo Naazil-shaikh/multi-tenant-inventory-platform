@@ -39,6 +39,11 @@ const inventoryTransactionSchema = new Schema(
   }
 );
 
+inventoryTransactionSchema.index({
+  tenantId: 1,
+  createdAt: -1,
+});
+
 export const InventoryTransaction = mongoose.model(
   "InventoryTransaction",
   inventoryTransactionSchema

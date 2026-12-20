@@ -40,7 +40,7 @@ const planConfig = {
   pro: {
     label: "Pro",
     icon: <Zap className="w-3 h-3" />,
-    className: "bg-indigo-50 text-indigo-700 border-indigo-100",
+    className: "bg-[#244B3C]/8 text-[#244B3C] border-[#244B3C]/15",
   },
   enterprise: {
     label: "Enterprise",
@@ -131,20 +131,20 @@ export default function TenantSelector() {
   };
 
   const inputClass =
-    "w-full px-3.5 py-2.5 rounded-lg border border-slate-200 bg-slate-50 text-sm text-slate-900 placeholder:text-slate-300 outline-none focus:border-indigo-400 focus:ring-2 focus:ring-indigo-400/10 focus:bg-white transition-colors";
+    "w-full px-3.5 py-2.5 rounded-lg border border-slate-200 bg-slate-50 text-sm text-slate-900 placeholder:text-slate-300 outline-none focus:border-[#244B3C] focus:ring-2 focus:ring-[#244B3C]/10 focus:bg-white transition-colors";
 
   return (
-    <div className="min-h-screen bg-slate-50">
+    <div className="min-h-screen bg-[#F7F5EF]">
       {/* Top bar */}
       {/* <div className="bg-white border-b border-slate-200"> */}
-      <div className="bg-slate-50">
+      <div className="bg-[#F7F5EF] border-b border-[#E8E4D8]">
         <div className="max-w-5xl mx-auto px-4 sm:px-6 h-14 flex items-center justify-between">
           <div className="flex items-center gap-2.5">
-            {/* <div className="w-7 h-7 rounded-lg bg-zinc-900 flex items-center justify-center text-white text-xs font-bold">
-              S
-            </div> */}
-            <span className="text-3xl font-bold text-slate-900">
-              SELECT TENANT
+            <div className="w-7 h-7 rounded-lg bg-[#244B3C] flex items-center justify-center text-white text-xs font-bold">
+              T
+            </div>
+            <span className="text-sm font-semibold text-[#244B3C] tracking-tight">
+              TenantOps
             </span>
           </div>
           <button
@@ -152,7 +152,7 @@ export default function TenantSelector() {
               setError(null);
               setIsCreateOpen(true);
             }}
-            className="flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-indigo-600 text-white text-sm font-medium hover:bg-indigo-700 transition-colors"
+            className="flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#244B3C] text-white text-sm font-medium hover:bg-[#1c3a2e] transition-colors"
           >
             <Plus className="w-3.5 h-3.5" />
             <span className="hidden sm:inline">Create Tenant</span>
@@ -165,7 +165,7 @@ export default function TenantSelector() {
       <div className="max-w-5xl mx-auto px-4 sm:px-6 py-8 sm:py-12">
         {/* Heading */}
         <div className="mb-8">
-          <h1 className="text-2xl sm:text-3xl font-semibold text-slate-900 leading-tight">
+          <h1 className="text-2xl sm:text-3xl font-semibold text-[#244B3C] leading-tight">
             Your workspaces
           </h1>
           <p className="text-sm text-slate-400 mt-1.5">
@@ -176,8 +176,8 @@ export default function TenantSelector() {
         {/* Empty state */}
         {tenants.length === 0 && (
           <div className="bg-white rounded-2xl border border-slate-200 border-dashed p-12 text-center">
-            <div className="w-12 h-12 rounded-2xl bg-indigo-50 border border-indigo-100 flex items-center justify-center mx-auto mb-4">
-              <Building2 className="w-5 h-5 text-indigo-400" />
+            <div className="w-12 h-12 rounded-2xl bg-[#244B3C]/8 border border-[#244B3C]/15 flex items-center justify-center mx-auto mb-4">
+              <Building2 className="w-5 h-5 text-[#244B3C]/70" />
             </div>
             <h2 className="text-base font-semibold text-slate-800 mb-1">
               No tenants yet
@@ -190,7 +190,7 @@ export default function TenantSelector() {
                 setError(null);
                 setIsCreateOpen(true);
               }}
-              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-indigo-600 text-white text-sm font-medium hover:bg-indigo-700 transition-colors"
+              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#244B3C] text-white text-sm font-medium hover:bg-[#1c3a2e] transition-colors"
             >
               <Plus className="w-4 h-4" />
               Create Tenant
@@ -212,19 +212,19 @@ export default function TenantSelector() {
                   onClick={() => handleSelectTenant(tenant)}
                   className={`group w-full text-left bg-white rounded-2xl border transition-all duration-150 p-5 ${
                     isSelected
-                      ? "border-indigo-400 ring-2 ring-indigo-400/20 shadow-md"
-                      : "border-slate-200 hover:border-indigo-300 hover:shadow-md"
+                      ? "border-[#244B3C] ring-2 ring-[#244B3C]/20 shadow-md"
+                      : "border-slate-200 hover:border-[#244B3C]/40 hover:shadow-md"
                   }`}
                 >
                   {/* Card header */}
                   <div className="flex items-start justify-between gap-3 mb-4">
-                    <div className="w-10 h-10 rounded-xl bg-indigo-50 border border-indigo-100 flex items-center justify-center shrink-0">
-                      <Building2 className="w-4.5 h-4.5 w-[18px] h-[18px] text-indigo-500" />
+                    <div className="w-10 h-10 rounded-xl bg-[#244B3C]/8 border border-[#244B3C]/15 flex items-center justify-center shrink-0">
+                      <Building2 className="w-4.5 h-4.5 w-[18px] h-[18px] text-[#244B3C]" />
                     </div>
                     {isSelected ? (
-                      <CheckCircle2 className="w-5 h-5 text-indigo-500 shrink-0 mt-0.5" />
+                      <CheckCircle2 className="w-5 h-5 text-[#244B3C] shrink-0 mt-0.5" />
                     ) : (
-                      <ChevronRight className="w-4 h-4 text-slate-300 group-hover:text-indigo-400 group-hover:translate-x-0.5 transition-all shrink-0 mt-1" />
+                      <ChevronRight className="w-4 h-4 text-slate-300 group-hover:text-[#244B3C] group-hover:translate-x-0.5 transition-all shrink-0 mt-1" />
                     )}
                   </div>
 
@@ -346,7 +346,7 @@ export default function TenantSelector() {
                       onClick={() => setPlan(key)}
                       className={`flex flex-col items-center gap-1.5 p-2.5 rounded-xl border text-center transition-all ${
                         plan === key
-                          ? `${cfg.className} ring-2 ring-offset-1 ring-indigo-400/30`
+                          ? `${cfg.className} ring-2 ring-offset-1 ring-[#244B3C]/20`
                           : "border-slate-200 bg-slate-50 text-slate-500 hover:border-slate-300"
                       }`}
                     >
@@ -369,7 +369,7 @@ export default function TenantSelector() {
                   <button
                     type="submit"
                     disabled={creating}
-                    className="flex-1 flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-indigo-600 text-white text-sm font-medium hover:bg-indigo-700 disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
+                    className="flex-1 flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-[#244B3C] text-white text-sm font-medium hover:bg-[#1c3a2e] disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
                   >
                     {creating ? (
                       <>

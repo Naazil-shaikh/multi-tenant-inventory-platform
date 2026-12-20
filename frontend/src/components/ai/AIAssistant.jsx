@@ -77,7 +77,7 @@ export default function AIAssistant() {
       {!open && (
         <button
           onClick={() => setOpen(true)}
-          className="fixed bottom-6 right-6 z-50 h-14 w-14 rounded-full bg-indigo-600 text-white shadow-xl hover:bg-indigo-700 transition flex items-center justify-center"
+          className="fixed bottom-6 right-6 z-50 h-14 w-14 rounded-full bg-[#244B3C] text-white shadow-xl hover:bg-[#1c3a2e] transition flex items-center justify-center"
         >
           <MessageCircle size={24} />
         </button>
@@ -89,7 +89,7 @@ export default function AIAssistant() {
           {/* Header */}
           <div className="flex items-center justify-between px-5 py-4 border-b">
             <div className="flex items-center gap-3">
-              <div className="bg-indigo-600 p-2 rounded-full text-white">
+              <div className="bg-[#244B3C] p-2 rounded-full text-white">
                 <Bot size={18} />
               </div>
 
@@ -119,7 +119,7 @@ export default function AIAssistant() {
                 <div
                   className={`max-w-[80%] rounded-2xl px-4 py-3 text-sm ${
                     msg.role === "user"
-                      ? "bg-indigo-600 text-white"
+                      ? "bg-[#244B3C] text-white"
                       : "bg-slate-100 text-slate-800"
                   }`}
                 >
@@ -153,13 +153,13 @@ export default function AIAssistant() {
                   sendMessage();
                 }
               }}
-              className="flex-1 resize-none rounded-xl border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 disabled:bg-slate-100"
+              className="flex-1 resize-none rounded-xl border border-[#E8E4D8] px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[#244B3C]/20 disabled:bg-[#F7F5EF]"
             />
 
             <button
               onClick={sendMessage}
               disabled={loading}
-              className="h-10 w-10 rounded-xl bg-indigo-600 text-white flex items-center justify-center disabled:opacity-60"
+              className="h-10 w-10 rounded-xl bg-[#244B3C] text-white flex items-center justify-center disabled:opacity-60"
             >
               {loading ? (
                 <Loader2 className="animate-spin" size={18} />

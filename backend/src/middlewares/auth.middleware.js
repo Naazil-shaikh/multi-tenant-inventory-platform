@@ -15,8 +15,14 @@ export const verifyJwt = asyncHandler(async (req, res, next) => {
 
     const decodedToken = jwt.verify(token, process.env.ACCESS_TOKEN_SECRET);
 
+    const start = performance.now();
+
     const user = await User.findById(decodedToken?._id).select(
       " -password -refreshToken "
+    );
+
+    console.log(
+      `[BENCH] User.findById: ${(performance.now() - start).toFixed(2)} ms`
     );
 
     if (!user) {

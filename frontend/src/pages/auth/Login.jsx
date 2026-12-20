@@ -51,10 +51,10 @@ export default function Login() {
     <div className="w-full">
       {/* Heading */}
       <div className="mb-8">
-        <p className="text-xs font-semibold uppercase tracking-widest text-slate-400 mb-2">
+        <p className="text-xs font-semibold uppercase tracking-widest text-[#244B3C]/45 mb-2">
           Secure access
         </p>
-        <h1 className="text-3xl font-semibold text-slate-900 tracking-tight">
+        <h1 className="text-3xl font-semibold text-[#244B3C] tracking-tight">
           Welcome back.
         </h1>
       </div>
@@ -92,7 +92,7 @@ export default function Login() {
               onChange={(e) => setIdentifier(e.target.value)}
               placeholder="you@company.com"
               required
-              className="w-full pl-10 pr-4 py-3 rounded-lg border border-slate-200 bg-slate-50 text-sm text-slate-900 placeholder:text-slate-300 outline-none focus:border-indigo-400 focus:ring-2 focus:ring-indigo-400/10 focus:bg-white transition-colors"
+              className="w-full pl-10 pr-4 py-3 rounded-lg border border-[#E8E4D8] bg-white text-sm text-[#244B3C] placeholder:text-[#244B3C]/30 outline-none focus:border-[#244B3C] focus:ring-2 focus:ring-[#244B3C]/10 transition-colors"
             />
           </div>
         </div>
@@ -110,7 +110,7 @@ export default function Login() {
               onChange={(e) => setPassword(e.target.value)}
               placeholder="••••••••••"
               required
-              className="w-full pl-10 pr-4 py-3 rounded-lg border border-slate-200 bg-slate-50 text-sm text-slate-900 placeholder:text-slate-300 outline-none focus:border-indigo-400 focus:ring-2 focus:ring-indigo-400/10 focus:bg-white transition-colors"
+              className="w-full pl-10 pr-4 py-3 rounded-lg border border-[#E8E4D8] bg-white text-sm text-[#244B3C] placeholder:text-[#244B3C]/30 outline-none focus:border-[#244B3C] focus:ring-2 focus:ring-[#244B3C]/10 transition-colors"
             />
           </div>
         </div>
@@ -119,7 +119,7 @@ export default function Login() {
         <button
           type="submit"
           disabled={loading}
-          className="w-full flex items-center justify-center gap-2 py-3 rounded-xl bg-indigo-600 text-white text-sm font-medium hover:bg-indigo-700 disabled:opacity-50 disabled:cursor-not-allowed transition-colors mt-1"
+          className="w-full flex items-center justify-center gap-2 py-3 rounded-xl bg-[#244B3C] text-white text-sm font-medium hover:bg-[#1c3a2e] disabled:opacity-50 disabled:cursor-not-allowed transition-colors mt-1"
         >
           {loading ? (
             <>
@@ -160,7 +160,7 @@ export default function Login() {
         No account?{" "}
         <button
           onClick={() => navigate("/register")}
-          className="text-indigo-600 font-medium hover:text-indigo-800 underline underline-offset-4 transition-colors"
+          className="text-[#244B3C] font-medium hover:text-[#1c3a2e] underline underline-offset-4 transition-colors"
         >
           Create one
         </button>

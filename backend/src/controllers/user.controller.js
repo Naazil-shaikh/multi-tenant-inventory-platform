@@ -18,7 +18,7 @@ const generateAccessAndRefreshToken = async (userId) => {
 
     const accessToken = user.generateAccessToken();
     const refreshToken = user.generateRefreshToken();
-    console.log(accessToken);
+    console.log("Access token: ", accessToken);
 
     const hashedRefreshToken = await bcrypt.hash(refreshToken, 10);
 

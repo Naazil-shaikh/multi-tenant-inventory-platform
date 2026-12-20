@@ -113,8 +113,8 @@ export default function BranchInventoryTransactions() {
         </button>
 
         <div className="flex items-center gap-4">
-          <div className="w-11 h-11 rounded-xl bg-indigo-50 border border-indigo-100 flex items-center justify-center shrink-0">
-            <MapPin className="w-5 h-5 text-indigo-500" />
+          <div className="w-11 h-11 rounded-xl bg-[#244B3C]/8 border border-[#244B3C]/15 flex items-center justify-center shrink-0">
+            <MapPin className="w-5 h-5 text-[#244B3C]" />
           </div>
           <div>
             <h1 className="text-xl font-semibold text-slate-900 leading-tight">
@@ -228,7 +228,7 @@ export default function BranchInventoryTransactions() {
 
                     {/* Qty */}
                     <td className="px-6 py-3.5">
-                      <span className="inline-flex items-center px-2.5 py-0.5 rounded-md bg-indigo-50 text-indigo-700 text-xs font-semibold">
+                      <span className="inline-flex items-center px-2.5 py-0.5 rounded-md bg-[#244B3C]/8 text-[#244B3C] text-xs font-semibold">
                         {tx.quantity}
                       </span>
                     </td>

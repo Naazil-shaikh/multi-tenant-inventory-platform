@@ -6,13 +6,13 @@ export default function NotFound() {
   const navigate = useNavigate();
 
   return (
-    <div className="min-h-screen bg-slate-50 flex items-center justify-center p-6">
+    <div className="min-h-screen bg-[#F7F5EF] flex items-center justify-center p-6">
       <div className="text-center max-w-sm w-full">
-        <div className="w-16 h-16 rounded-2xl bg-indigo-50 border border-indigo-100 flex items-center justify-center mx-auto mb-6">
-          <FileQuestion className="w-7 h-7 text-indigo-400" />
+        <div className="w-16 h-16 rounded-2xl bg-[#244B3C]/8 border border-[#244B3C]/15 flex items-center justify-center mx-auto mb-6">
+          <FileQuestion className="w-7 h-7 text-[#244B3C]/70" />
         </div>
 
-        <span className="inline-block px-3 py-1 rounded-full bg-indigo-50 border border-indigo-100 text-xs font-semibold text-indigo-500 uppercase tracking-widest mb-4">
+        <span className="inline-block px-3 py-1 rounded-full bg-[#244B3C]/8 border border-[#244B3C]/15 text-xs font-semibold text-[#244B3C] uppercase tracking-widest mb-4">
           404
         </span>
 
@@ -35,7 +35,7 @@ export default function NotFound() {
 
           {/* <button
             onClick={() => navigate("/")}
-            className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-indigo-600 text-white text-sm font-medium hover:bg-indigo-700 transition-colors"
+            className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#244B3C] text-white text-sm font-medium hover:bg-[#1c3a2e] transition-colors"
           >
             <Home className="w-4 h-4" />
             Home

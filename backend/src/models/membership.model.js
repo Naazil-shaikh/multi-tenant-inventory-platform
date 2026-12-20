@@ -36,4 +36,9 @@ const membershipSchema = new Schema(
 // Prevent duplicate membership per tenant
 membershipSchema.index({ userId: 1, tenantId: 1 }, { unique: true });
 
+membershipSchema.index({
+  tenantId: 1,
+  status: 1,
+});
+
 export const Membership = mongoose.model("Membership", membershipSchema);

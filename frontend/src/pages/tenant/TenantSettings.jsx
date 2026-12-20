@@ -30,7 +30,7 @@ const planConfig = {
   pro: {
     label: "Pro",
     icon: <Zap className="w-3.5 h-3.5" />,
-    className: "bg-indigo-50 text-indigo-700 border-indigo-100",
+    className: "bg-[#244B3C]/8 text-[#244B3C] border-[#244B3C]/15",
   },
   enterprise: {
     label: "Enterprise",
@@ -116,14 +116,14 @@ export default function TenantSettings() {
   const planCfg = getPlanConfig(tenant.plan);
 
   const inputClass =
-    "w-full px-3.5 py-2.5 rounded-lg border border-slate-200 bg-slate-50 text-sm text-slate-900 placeholder:text-slate-300 outline-none focus:border-indigo-400 focus:ring-2 focus:ring-indigo-400/10 focus:bg-white transition-colors";
+    "w-full px-3.5 py-2.5 rounded-lg border border-slate-200 bg-slate-50 text-sm text-slate-900 placeholder:text-slate-300 outline-none focus:border-[#244B3C] focus:ring-2 focus:ring-[#244B3C]/10 focus:bg-white transition-colors";
 
   return (
     <div className="max-w-3xl mx-auto space-y-6">
       {/* Page header */}
       <div className="flex items-center gap-3">
-        <div className="w-10 h-10 rounded-xl bg-indigo-50 border border-indigo-100 flex items-center justify-center shrink-0">
-          <Settings className="w-[18px] h-[18px] text-indigo-500" />
+        <div className="w-10 h-10 rounded-xl bg-[#244B3C]/8 border border-[#244B3C]/15 flex items-center justify-center shrink-0">
+          <Settings className="w-[18px] h-[18px] text-[#244B3C]" />
         </div>
         <div>
           <h1 className="text-xl font-semibold text-slate-900 leading-tight">
@@ -248,7 +248,7 @@ export default function TenantSettings() {
           <button
             disabled={saving || tenantName === tenant.tenantName}
             onClick={handleRename}
-            className="flex items-center gap-2 px-4 py-2.5 rounded-xl bg-indigo-600 text-white text-sm font-medium hover:bg-indigo-700 disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
+            className="flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#244B3C] text-white text-sm font-medium hover:bg-[#1c3a2e] disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
           >
             {saving ? (
               <>

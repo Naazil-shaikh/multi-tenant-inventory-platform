@@ -22,12 +22,17 @@ export const resolveTenantContext = asyncHandler(async (req, res, next) => {
   // const tId = new mongoose.Types.ObjectId(tenantId);
   // console.log(tId);
 
+  const start = performance.now();
+
   const membership = await Membership.findOne({
     tenantId: new mongoose.Types.ObjectId(tenantId),
-    // tenantId: tenantId,
     userId: userId,
     status: "active",
   }).select("tenantId userId role status");
+
+  console.log(
+    `[BENCH] Membership.findOne: ${(performance.now() - start).toFixed(2)} ms`
+  );
 
   // console.log("[resolveTenantContext] Membership found:", !!membership);
   // if (membership) {

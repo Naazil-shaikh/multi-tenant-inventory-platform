@@ -70,7 +70,7 @@ export default function Register() {
   };
 
   const inputClass =
-    "w-full pl-10 pr-4 py-3 rounded-lg border border-slate-200 bg-slate-50 text-sm text-slate-900 placeholder:text-slate-300 outline-none focus:border-indigo-400 focus:ring-2 focus:ring-indigo-400/10 focus:bg-white transition-colors";
+    "w-full pl-10 pr-4 py-3 rounded-lg border border-[#E8E4D8] bg-white text-sm text-[#244B3C] placeholder:text-[#244B3C]/30 outline-none focus:border-[#244B3C] focus:ring-2 focus:ring-[#244B3C]/10 transition-colors";
 
   const iconClass =
     "absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-300 pointer-events-none";
@@ -82,10 +82,10 @@ export default function Register() {
     <div className="w-full">
       {/* Heading */}
       <div className="mb-8">
-        <p className="text-xs font-semibold uppercase tracking-widest text-slate-400 mb-2">
+        <p className="text-xs font-semibold uppercase tracking-widest text-[#244B3C]/45 mb-2">
           Get started
         </p>
-        <h1 className="text-3xl font-semibold text-slate-900 tracking-tight">
+        <h1 className="text-3xl font-semibold text-[#244B3C] tracking-tight">
           Create account.
         </h1>
       </div>
@@ -174,9 +174,9 @@ export default function Register() {
                 *
               </span>
             </label>
-            <label className="flex flex-col items-center justify-center gap-2 py-4 rounded-lg border border-dashed border-slate-300 bg-slate-50 hover:bg-indigo-50 hover:border-indigo-300 cursor-pointer transition-colors group">
-              <Image className="w-5 h-5 text-slate-400 group-hover:text-indigo-500 transition-colors" />
-              <span className="text-xs text-slate-400 group-hover:text-indigo-500 transition-colors text-center leading-tight px-2 truncate w-full text-center">
+            <label className="flex flex-col items-center justify-center gap-2 py-4 rounded-lg border border-dashed border-[#E8E4D8] bg-white hover:bg-[#244B3C]/5 hover:border-[#244B3C]/40 cursor-pointer transition-colors group">
+              <Image className="w-5 h-5 text-[#244B3C]/40 group-hover:text-[#244B3C] transition-colors" />
+              <span className="text-xs text-[#244B3C]/40 group-hover:text-[#244B3C] transition-colors text-center leading-tight px-2 truncate w-full text-center">
                 {avatar ? avatar.name : "Upload avatar"}
               </span>
               <input
@@ -216,7 +216,7 @@ export default function Register() {
         <button
           type="submit"
           disabled={loading}
-          className="w-full flex items-center justify-center gap-2 py-3 rounded-xl bg-indigo-600 text-white text-sm font-medium hover:bg-indigo-700 disabled:opacity-50 disabled:cursor-not-allowed transition-colors mt-1"
+          className="w-full flex items-center justify-center gap-2 py-3 rounded-xl bg-[#244B3C] text-white text-sm font-medium hover:bg-[#1c3a2e] disabled:opacity-50 disabled:cursor-not-allowed transition-colors mt-1"
         >
           {loading ? (
             <>
@@ -257,7 +257,7 @@ export default function Register() {
         Already have an account?{" "}
         <button
           onClick={() => navigate("/login")}
-          className="text-indigo-600 font-medium underline underline-offset-4 hover:text-indigo-800 transition-colors"
+          className="text-[#244B3C] font-medium underline underline-offset-4 hover:text-[#1c3a2e] transition-colors"
         >
           Sign in
         </button>

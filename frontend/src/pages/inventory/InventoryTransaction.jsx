@@ -121,15 +121,15 @@ export default function InventoryTransactions() {
   if (!activeTenant) return <Centered>No tenant selected</Centered>;
 
   const inputClass =
-    "w-full px-3.5 py-2.5 rounded-lg border border-slate-200 bg-slate-50 text-sm text-slate-800 outline-none focus:border-indigo-400 focus:ring-2 focus:ring-indigo-400/10 focus:bg-white transition-colors placeholder:text-slate-300";
+    "w-full px-3.5 py-2.5 rounded-lg border border-slate-200 bg-slate-50 text-sm text-slate-800 outline-none focus:border-[#244B3C] focus:ring-2 focus:ring-[#244B3C]/10 focus:bg-white transition-colors placeholder:text-slate-300";
 
   return (
     <div className="max-w-7xl mx-auto space-y-6">
       {/* Page header */}
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
         <div className="flex items-center gap-3">
-          <div className="w-10 h-10 rounded-xl bg-indigo-50 border border-indigo-100 flex items-center justify-center shrink-0">
-            <ClipboardList className="w-[18px] h-[18px] text-indigo-500" />
+          <div className="w-10 h-10 rounded-xl bg-[#244B3C]/8 border border-[#244B3C]/15 flex items-center justify-center shrink-0">
+            <ClipboardList className="w-[18px] h-[18px] text-[#244B3C]" />
           </div>
           <div>
             <h1 className="text-xl font-semibold text-slate-900 leading-tight">
@@ -154,7 +154,7 @@ export default function InventoryTransactions() {
           <FilterIcon className="w-4 h-4 text-slate-400" />
           <span className="text-sm font-semibold text-slate-700">Filters</span>
           {hasActiveFilters && (
-            <span className="ml-1 px-2 py-0.5 rounded-full bg-indigo-100 text-indigo-700 text-[11px] font-semibold">
+            <span className="ml-1 px-2 py-0.5 rounded-full bg-[#244B3C]/10 text-[#244B3C] text-[11px] font-semibold">
               Active
             </span>
           )}
@@ -214,7 +214,7 @@ export default function InventoryTransactions() {
           {/* Apply */}
           <button
             onClick={handleApply}
-            className="h-[42px] flex items-center justify-center gap-2 px-4 rounded-xl bg-indigo-600 text-white text-sm font-medium hover:bg-indigo-700 transition-colors"
+            className="h-[42px] flex items-center justify-center gap-2 px-4 rounded-xl bg-[#244B3C] text-white text-sm font-medium hover:bg-[#1c3a2e] transition-colors"
           >
             <FilterIcon className="w-3.5 h-3.5" />
             Apply
@@ -250,7 +250,7 @@ export default function InventoryTransactions() {
             <p className="text-xs text-slate-400 mt-0.5">
               {pagination.total ?? transactions.length} total records
               {hasActiveFilters && (
-                <span className="ml-1 text-indigo-500 font-medium">
+                <span className="ml-1 text-[#244B3C] font-medium">
                   · filtered
                 </span>
               )}
@@ -310,7 +310,7 @@ export default function InventoryTransactions() {
                       {hasActiveFilters && (
                         <button
                           onClick={handleReset}
-                          className="text-xs font-medium text-indigo-600 hover:text-indigo-800 transition-colors"
+                          className="text-xs font-medium text-[#244B3C] hover:text-[#1c3a2e] transition-colors"
                         >
                           Clear filters →
                         </button>
@@ -355,7 +355,7 @@ export default function InventoryTransactions() {
 
                       {/* Qty */}
                       <td className="px-6 py-3.5">
-                        <span className="inline-flex items-center px-2.5 py-0.5 rounded-md bg-indigo-50 text-indigo-700 text-xs font-semibold">
+                        <span className="inline-flex items-center px-2.5 py-0.5 rounded-md bg-[#244B3C]/8 text-[#244B3C] text-xs font-semibold">
                           {tx.quantity}
                         </span>
                       </td>

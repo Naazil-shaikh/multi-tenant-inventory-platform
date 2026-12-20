@@ -6,7 +6,7 @@ export default function AccessDenied() {
   const navigate = useNavigate();
 
   return (
-    <div className="min-h-screen bg-slate-50 flex items-center justify-center p-6">
+    <div className="min-h-screen bg-[#F7F5EF] flex items-center justify-center p-6">
       <div className="text-center max-w-sm w-full">
         <div className="w-16 h-16 rounded-2xl bg-red-50 border border-red-100 flex items-center justify-center mx-auto mb-6">
           <ShieldX className="w-7 h-7 text-red-500" />

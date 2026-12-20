@@ -7,7 +7,7 @@ export default function Footer() {
           {/* Brand column */}
           <div className="space-y-4 max-w-xs">
             <div className="flex items-center gap-3">
-              <div className="w-8 h-8 rounded-xl bg-indigo-500 text-white flex items-center justify-center text-sm font-bold shadow-lg shadow-indigo-500/20">
+              <div className="w-8 h-8 rounded-xl bg-[#244B3C]/80 text-white flex items-center justify-center text-sm font-bold shadow-lg shadow-indigo-500/20">
                 S
               </div>
               <span className="text-base font-semibold tracking-tight text-white">
@@ -63,7 +63,7 @@ export default function Footer() {
                   {links.map((link) => (
                     <span
                       key={link}
-                      className="text-slate-500 hover:text-indigo-400 cursor-pointer transition-colors text-sm"
+                      className="text-slate-500 hover:text-[#244B3C]/70 cursor-pointer transition-colors text-sm"
                     >
                       {link}
                     </span>
@@ -84,7 +84,7 @@ export default function Footer() {
             {["Security", "Compliance", "Cookies"].map((item) => (
               <span
                 key={item}
-                className="hover:text-indigo-400 cursor-pointer transition-colors"
+                className="hover:text-[#244B3C]/70 cursor-pointer transition-colors"
               >
                 {item}
               </span>

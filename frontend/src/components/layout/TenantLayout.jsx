@@ -1,17 +1,46 @@
+import { useState } from "react";
 import { Outlet } from "react-router-dom";
 import Header from "./Header";
-import Footer from "./Footer";
+import Sidebar from "./Sidebar";
 import AIAssistant from "../ai/AIAssistant.jsx";
 
 export default function TenantLayout() {
+  const [collapsed, setCollapsed] = useState(() => {
+    try {
+      return localStorage.getItem("sidebarCollapsed") === "true";
+    } catch {
+      return false;
+    }
+  });
+  const [mobileOpen, setMobileOpen] = useState(false);
+
+  const toggleCollapsed = () => {
+    setCollapsed((prev) => {
+      const next = !prev;
+      try {
+        localStorage.setItem("sidebarCollapsed", String(next));
+      } catch {
+        /* ignore */
+      }
+      return next;
+    });
+  };
+
   return (
-    <div className="min-h-screen flex flex-col bg-zinc-50">
-      {/* <Header /> */}
-      <main className="flex-1 px-6 py-8 max-w-7xl w-full mx-auto">
-        <Outlet />
-      </main>
+    <div className="min-h-screen flex bg-[#F7F5EF]">
+      <Sidebar
+        collapsed={collapsed}
+        onToggle={toggleCollapsed}
+        mobileOpen={mobileOpen}
+        onClose={() => setMobileOpen(false)}
+      />
+      <div className="flex-1 flex flex-col min-w-0 min-h-screen">
+        <Header onMenuClick={() => setMobileOpen(true)} />
+        <main className="flex-1 px-4 sm:px-6 lg:px-8 py-6 lg:py-8">
+          <Outlet />
+        </main>
+      </div>
       <AIAssistant />
-      {/* <Footer /> */}
     </div>
   );
 }

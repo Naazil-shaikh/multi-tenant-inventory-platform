@@ -44,9 +44,9 @@ const actionConfig = {
   sale: {
     label: "Sale",
     icon: <ArrowUpCircle className="w-4 h-4" />,
-    color: "bg-indigo-50 text-indigo-700 border-indigo-200 hover:bg-indigo-100",
-    modalColor: "text-indigo-700",
-    confirmColor: "bg-indigo-600 hover:bg-indigo-700",
+    color: "bg-[#244B3C]/8 text-[#244B3C] border-[#244B3C]/20 hover:bg-[#244B3C]/10",
+    modalColor: "text-[#244B3C]",
+    confirmColor: "bg-[#244B3C] hover:bg-[#1c3a2e]",
   },
   remove: {
     label: "Remove",
@@ -180,7 +180,7 @@ export default function ProductDetail() {
   const activeCfg = actionType ? actionConfig[actionType] : null;
 
   const inputClass =
-    "w-full px-3.5 py-2.5 rounded-lg border border-slate-200 bg-slate-50 text-sm text-slate-900 placeholder:text-slate-300 outline-none focus:border-indigo-400 focus:ring-2 focus:ring-indigo-400/10 focus:bg-white transition-colors";
+    "w-full px-3.5 py-2.5 rounded-lg border border-slate-200 bg-slate-50 text-sm text-slate-900 placeholder:text-slate-300 outline-none focus:border-[#244B3C] focus:ring-2 focus:ring-[#244B3C]/10 focus:bg-white transition-colors";
 
   return (
     <div className="max-w-5xl mx-auto space-y-6">
@@ -196,8 +196,8 @@ export default function ProductDetail() {
       {/* Page header */}
       <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-4">
         <div className="flex items-start gap-4">
-          <div className="w-12 h-12 rounded-xl bg-indigo-50 border border-indigo-100 flex items-center justify-center shrink-0">
-            <Package className="w-5 h-5 text-indigo-500" />
+          <div className="w-12 h-12 rounded-xl bg-[#244B3C]/8 border border-[#244B3C]/15 flex items-center justify-center shrink-0">
+            <Package className="w-5 h-5 text-[#244B3C]" />
           </div>
           <div>
             <h1 className="text-xl font-semibold text-slate-900 leading-tight">
@@ -238,10 +238,10 @@ export default function ProductDetail() {
       {/* Meta cards */}
       {/* <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
         <MetaCard
-          icon={<Tag className="w-4 h-4 text-indigo-400" />}
+          icon={<Tag className="w-4 h-4 text-[#244B3C]/70" />}
           label="Category"
           value={product.category || "—"}
-          accent="bg-indigo-50 border-indigo-100"
+          accent="bg-[#244B3C]/8 border-[#244B3C]/15"
         />
         <MetaCard
           icon={<Ruler className="w-4 h-4 text-slate-400" />}
@@ -558,7 +558,7 @@ export default function ProductDetail() {
                   <button
                     type="submit"
                     disabled={saving}
-                    className="px-4 py-2.5 rounded-xl bg-indigo-600 text-white text-sm font-medium hover:bg-indigo-700 disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
+                    className="px-4 py-2.5 rounded-xl bg-[#244B3C] text-white text-sm font-medium hover:bg-[#1c3a2e] disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
                   >
                     {saving ? "Saving…" : "Save Changes"}
                   </button>

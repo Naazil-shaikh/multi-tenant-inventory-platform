@@ -62,7 +62,7 @@ export default function Invitations() {
   }
 
   return (
-    <div className="min-h-screen bg-gray-100 flex justify-center p-8">
+    <div className="flex justify-center">
       <div className="w-full max-w-3xl space-y-6">
         <div>
           <h1 className="text-2xl font-semibold">Invitations</h1>

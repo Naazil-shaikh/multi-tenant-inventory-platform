@@ -34,7 +34,7 @@ export default function ManagerDashboard() {
   };
 
   return (
-    <div className="min-h-screen bg-gray-100 p-8 space-y-8">
+    <div className="space-y-8">
       <div>
         <p className="text-sm text-gray-500">Branch</p>
         <h1 className="text-2xl font-semibold text-gray-900">

@@ -83,8 +83,8 @@ export default function BranchList() {
       {/* Page header */}
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <div className="flex items-center gap-3">
-          <div className="w-10 h-10 rounded-xl bg-indigo-50 border border-indigo-100 flex items-center justify-center shrink-0">
-            <Building2 className="w-4.5 h-4.5 w-[18px] h-[18px] text-indigo-500" />
+          <div className="w-10 h-10 rounded-xl bg-[#244B3C]/8 border border-[#244B3C]/15 flex items-center justify-center shrink-0">
+            <Building2 className="w-4.5 h-4.5 w-[18px] h-[18px] text-[#244B3C]" />
           </div>
           <div>
             <h1 className="text-xl font-semibold text-slate-900 leading-tight">
@@ -104,7 +104,7 @@ export default function BranchList() {
             setModalError(null);
             setShowCreate(true);
           }}
-          className="flex items-center gap-2 px-4 py-2.5 rounded-xl bg-indigo-600 text-white text-sm font-medium hover:bg-indigo-700 transition-colors shrink-0"
+          className="flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#244B3C] text-white text-sm font-medium hover:bg-[#1c3a2e] transition-colors shrink-0"
         >
           <Plus className="w-4 h-4" />
           Add Branch
@@ -153,7 +153,7 @@ export default function BranchList() {
                         setModalError(null);
                         setShowCreate(true);
                       }}
-                      className="text-xs font-medium text-indigo-600 hover:text-indigo-800 transition-colors"
+                      className="text-xs font-medium text-[#244B3C] hover:text-[#1c3a2e] transition-colors"
                     >
                       Create your first branch →
                     </button>
@@ -170,8 +170,8 @@ export default function BranchList() {
                   >
                     <td className="px-6 py-4">
                       <div className="flex items-center gap-2.5">
-                        <div className="w-7 h-7 rounded-lg bg-indigo-50 border border-indigo-100 flex items-center justify-center shrink-0">
-                          <MapPin className="w-3.5 h-3.5 text-indigo-400" />
+                        <div className="w-7 h-7 rounded-lg bg-[#244B3C]/8 border border-[#244B3C]/15 flex items-center justify-center shrink-0">
+                          <MapPin className="w-3.5 h-3.5 text-[#244B3C]/70" />
                         </div>
                         <span className="text-sm font-medium text-slate-800">
                           {branch.branchName}
@@ -203,7 +203,7 @@ export default function BranchList() {
                     <td className="px-6 py-4 text-right">
                       <button
                         onClick={() => navigate(`/branches/${branch._id}`)}
-                        className="inline-flex items-center gap-1 text-xs font-medium text-indigo-600 hover:text-indigo-800 transition-colors"
+                        className="inline-flex items-center gap-1 text-xs font-medium text-[#244B3C] hover:text-[#1c3a2e] transition-colors"
                       >
                         View
                         <ArrowRight className="w-3 h-3" />
@@ -305,7 +305,7 @@ export default function BranchList() {
                   </label>
                   <input
                     placeholder="e.g. Downtown Store"
-                    className="w-full px-3.5 py-2.5 rounded-lg border border-slate-200 bg-slate-50 text-sm text-slate-900 placeholder:text-slate-300 outline-none focus:border-indigo-400 focus:ring-2 focus:ring-indigo-400/10 focus:bg-white transition-colors"
+                    className="w-full px-3.5 py-2.5 rounded-lg border border-slate-200 bg-slate-50 text-sm text-slate-900 placeholder:text-slate-300 outline-none focus:border-[#244B3C] focus:ring-2 focus:ring-[#244B3C]/10 focus:bg-white transition-colors"
                     value={form.branchName}
                     onChange={(e) =>
                       setForm({ ...form, branchName: e.target.value })
@@ -319,7 +319,7 @@ export default function BranchList() {
                   </label>
                   <input
                     placeholder="e.g. Mumbai, India"
-                    className="w-full px-3.5 py-2.5 rounded-lg border border-slate-200 bg-slate-50 text-sm text-slate-900 placeholder:text-slate-300 outline-none focus:border-indigo-400 focus:ring-2 focus:ring-indigo-400/10 focus:bg-white transition-colors"
+                    className="w-full px-3.5 py-2.5 rounded-lg border border-slate-200 bg-slate-50 text-sm text-slate-900 placeholder:text-slate-300 outline-none focus:border-[#244B3C] focus:ring-2 focus:ring-[#244B3C]/10 focus:bg-white transition-colors"
                     value={form.location}
                     onChange={(e) =>
                       setForm({ ...form, location: e.target.value })
@@ -338,7 +338,7 @@ export default function BranchList() {
                   <button
                     type="submit"
                     disabled={creating}
-                    className="px-4 py-2.5 rounded-xl bg-indigo-600 text-white text-sm font-medium hover:bg-indigo-700 disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
+                    className="px-4 py-2.5 rounded-xl bg-[#244B3C] text-white text-sm font-medium hover:bg-[#1c3a2e] disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
                   >
                     {creating ? "Creating…" : "Create Branch"}
                   </button>

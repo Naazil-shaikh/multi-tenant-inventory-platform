@@ -118,8 +118,8 @@ export default function BranchDetail() {
       <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-4">
         <div className="flex items-start gap-4">
           {/* Icon block */}
-          <div className="w-12 h-12 rounded-xl bg-indigo-50 border border-indigo-100 flex items-center justify-center shrink-0">
-            <MapPin className="w-5 h-5 text-indigo-500" />
+          <div className="w-12 h-12 rounded-xl bg-[#244B3C]/8 border border-[#244B3C]/15 flex items-center justify-center shrink-0">
+            <MapPin className="w-5 h-5 text-[#244B3C]" />
           </div>
           <div>
             <h1 className="text-xl font-semibold text-slate-900 leading-tight">
@@ -170,7 +170,7 @@ export default function BranchDetail() {
         <MetaCard
           label="Location"
           value={branch.location}
-          icon={<MapPin className="w-4 h-4 text-indigo-400" />}
+          icon={<MapPin className="w-4 h-4 text-[#244B3C]/70" />}
           accent="indigo"
         />
         <MetaCard
@@ -223,7 +223,7 @@ export default function BranchDetail() {
           </div>
           <button
             onClick={() => navigate(`/inventory/branch/${branchId}`)}
-            className="flex items-center gap-1 text-xs font-medium text-indigo-600 hover:text-indigo-800 transition-colors"
+            className="flex items-center gap-1 text-xs font-medium text-[#244B3C] hover:text-[#1c3a2e] transition-colors"
           >
             View all
             <ChevronRight className="w-3.5 h-3.5" />
@@ -275,7 +275,7 @@ export default function BranchDetail() {
                     {item.productId?.productName}
                   </td>
                   <td className="px-6 py-3.5">
-                    <span className="inline-flex items-center px-2.5 py-0.5 rounded-md bg-indigo-50 text-indigo-700 text-xs font-semibold">
+                    <span className="inline-flex items-center px-2.5 py-0.5 rounded-md bg-[#244B3C]/8 text-[#244B3C] text-xs font-semibold">
                       {item.quantity}
                     </span>
                   </td>
@@ -289,7 +289,7 @@ export default function BranchDetail() {
                           `/inventory/branch/${branchId}/product/${item.productId?._id}`,
                         )
                       }
-                      className="inline-flex items-center gap-1 text-xs font-medium text-indigo-600 hover:text-indigo-800 transition-colors"
+                      className="inline-flex items-center gap-1 text-xs font-medium text-[#244B3C] hover:text-[#1c3a2e] transition-colors"
                     >
                       View
                       <ArrowRight className="w-3 h-3" />
@@ -303,18 +303,18 @@ export default function BranchDetail() {
       </div>
 
       {/* Operations CTA */}
-      <div className="bg-gradient-to-br from-indigo-600 to-indigo-700 rounded-2xl p-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+      <div className="bg-[#244B3C] rounded-2xl p-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <div>
           <h2 className="text-base font-semibold text-white">
             Branch Operations
           </h2>
-          <p className="text-sm text-indigo-200 mt-0.5">
+          <p className="text-sm text-white/70 mt-0.5">
             View full inventory history and stock transactions for this branch.
           </p>
         </div>
         <button
           onClick={() => navigate(`/inventory/branch/${branchId}`)}
-          className="shrink-0 flex items-center gap-2 px-5 py-2.5 rounded-xl bg-white text-indigo-700 text-sm font-semibold hover:bg-indigo-50 transition-colors"
+          className="shrink-0 flex items-center gap-2 px-5 py-2.5 rounded-xl bg-white text-[#244B3C] text-sm font-semibold hover:bg-[#244B3C]/5 transition-colors"
         >
           View Inventory
           <ArrowRight className="w-4 h-4" />
@@ -355,7 +355,7 @@ export default function BranchDetail() {
                     Branch Name
                   </label>
                   <input
-                    className="w-full px-3.5 py-2.5 rounded-lg border border-slate-200 bg-slate-50 text-sm text-slate-900 placeholder:text-slate-300 outline-none focus:border-indigo-400 focus:ring-2 focus:ring-indigo-400/10 focus:bg-white transition-colors"
+                    className="w-full px-3.5 py-2.5 rounded-lg border border-slate-200 bg-slate-50 text-sm text-slate-900 placeholder:text-slate-300 outline-none focus:border-[#244B3C] focus:ring-2 focus:ring-[#244B3C]/10 focus:bg-white transition-colors"
                     value={form.branchName}
                     onChange={(e) =>
                       setForm({ ...form, branchName: e.target.value })
@@ -370,7 +370,7 @@ export default function BranchDetail() {
                     Location
                   </label>
                   <input
-                    className="w-full px-3.5 py-2.5 rounded-lg border border-slate-200 bg-slate-50 text-sm text-slate-900 placeholder:text-slate-300 outline-none focus:border-indigo-400 focus:ring-2 focus:ring-indigo-400/10 focus:bg-white transition-colors"
+                    className="w-full px-3.5 py-2.5 rounded-lg border border-slate-200 bg-slate-50 text-sm text-slate-900 placeholder:text-slate-300 outline-none focus:border-[#244B3C] focus:ring-2 focus:ring-[#244B3C]/10 focus:bg-white transition-colors"
                     value={form.location}
                     onChange={(e) =>
                       setForm({ ...form, location: e.target.value })
@@ -391,7 +391,7 @@ export default function BranchDetail() {
                   <button
                     type="submit"
                     disabled={saving}
-                    className="px-4 py-2.5 rounded-lg bg-indigo-600 text-white text-sm font-medium hover:bg-indigo-700 disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
+                    className="px-4 py-2.5 rounded-lg bg-[#244B3C] text-white text-sm font-medium hover:bg-[#1c3a2e] disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
                   >
                     {saving ? "Saving…" : "Save Changes"}
                   </button>
@@ -414,7 +414,7 @@ const Centered = ({ children }) => (
 );
 
 const accentMap = {
-  indigo: "bg-indigo-50 border-indigo-100",
+  indigo: "bg-[#244B3C]/8 border-[#244B3C]/15",
   emerald: "bg-emerald-50 border-emerald-100",
   red: "bg-red-50 border-red-100",
   slate: "bg-slate-50 border-slate-200",

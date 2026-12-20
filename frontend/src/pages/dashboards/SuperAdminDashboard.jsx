@@ -34,7 +34,7 @@ export default function SuperAdminDashboard() {
   };
 
   return (
-    <div className="min-h-screen bg-gray-100 p-8 space-y-8">
+    <div className="space-y-8">
       <div>
         <h1 className="text-2xl font-semibold text-gray-900">
           SuperAdmin Dashboard
